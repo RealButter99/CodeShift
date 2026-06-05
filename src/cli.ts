@@ -38,6 +38,7 @@ function printHelp(): void {
   console.log(`    ${chalk.cyan('activate <key>')}     Activate a Pro license key`);
   console.log(`    ${chalk.cyan('update')}             Check for updates`);
   console.log(`    ${chalk.cyan('cheat [lang]')}       Show language quick-reference card`);
+  console.log(`    ${chalk.cyan('reset')}              Wipe all progress and start fresh`);
   console.log(`    ${chalk.cyan('help')}               Show this help message`);
   console.log(`    ${chalk.cyan('version')}            Show version number`);
   console.log();
@@ -91,6 +92,12 @@ async function main(): Promise<void> {
       const trackArg = args[1];
       const { showCheatSheet } = await import('./commands/cheat.js');
       await showCheatSheet(trackArg);
+      break;
+    }
+
+    case 'reset': {
+      const { resetCommand } = await import('./commands/reset.js');
+      await resetCommand();
       break;
     }
 
