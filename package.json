@@ -1,6 +1,6 @@
 {
   "name": "codeshift-learn",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Learn to code. Never leave the terminal.",
   "main": "./dist/cli.mjs",
   "bin": {
