@@ -1,0 +1,318 @@
+{
+  "lessons": [
+    {
+      "id": "python-2-1",
+      "track": "python",
+      "level": 2,
+      "lesson": 1,
+      "title": "Lists — Create and Access",
+      "type": "read",
+      "concept": "A list is an ordered, mutable (changeable) collection of items. You create a list with square brackets, separating items with commas. Lists can hold any mix of data types.\n\nAccessing items uses zero-based indexing:\n• list[0]  — first item\n• list[-1] — last item (negative indexes count from the end)\n• list[1:3] — a slice: items at index 1 and 2 (not 3)\n\nLists are one of Python's most-used data structures.",
+      "codeExample": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[0])    # red\nprint(colors[-1])   # blue\nprint(colors[0:2])  # ['red', 'green']\n\nmixed = [42, \"hello\", True, 3.14]\nprint(len(mixed))   # 4",
+      "codeLanguage": "python",
+      "question": "Read about lists and indexing. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-1b",
+      "track": "python",
+      "level": 2,
+      "lesson": 1,
+      "title": "Lists — Fill in the Blank",
+      "type": "fill_blank",
+      "concept": "List indexes start at 0. The last item has index -1.",
+      "codeExample": "animals = [\"cat\", \"dog\", \"fish\"]\nprint(animals[_____])  # dog",
+      "codeLanguage": "python",
+      "question": "What index accesses the second element (\"dog\") of a list?",
+      "blanks": ["1"],
+      "hint": "Lists are zero-indexed. First item is index 0, second item is index 1.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-2",
+      "track": "python",
+      "level": 2,
+      "lesson": 2,
+      "title": "Lists — Methods",
+      "type": "fill_blank",
+      "concept": "Lists have built-in methods (functions that belong to the list):\n• .append(item)  — add item to the end\n• .insert(i, item) — insert at position i\n• .remove(item)  — remove first occurrence of item\n• .pop()         — remove and return the last item\n• .sort()        — sort in place\n• .reverse()     — reverse in place\n• .index(item)   — find position of item\n• .count(item)   — count occurrences",
+      "codeExample": "nums = [3, 1, 4, 1, 5]\nnums.append(9)\nprint(nums)         # [3, 1, 4, 1, 5, 9]\nnums.sort()\nprint(nums)         # [1, 1, 3, 4, 5, 9]\nnums.remove(1)\nprint(nums)         # [1, 3, 4, 5, 9]",
+      "codeLanguage": "python",
+      "question": "Which list method adds an item to the end of the list?",
+      "blanks": ["append"],
+      "hint": "Think 'attach to the end'. The method is .append(item).",
+      "xp": 15
+    },
+    {
+      "id": "python-2-2b",
+      "track": "python",
+      "level": 2,
+      "lesson": 2,
+      "title": "Lists — Methods Multiple Choice",
+      "type": "multiple_choice",
+      "concept": "The pop() method removes and returns the last element by default.",
+      "codeExample": "fruits = [\"apple\", \"banana\", \"cherry\"]\nlast = fruits.pop()\nprint(last)\nprint(fruits)",
+      "codeLanguage": "python",
+      "question": "After fruits.pop(), what does print(last) output?",
+      "choices": [
+        { "label": "apple", "correct": false },
+        { "label": "banana", "correct": false },
+        { "label": "cherry", "correct": true },
+        { "label": "None", "correct": false }
+      ],
+      "hint": "pop() without an argument removes the LAST item in the list.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-3",
+      "track": "python",
+      "level": 2,
+      "lesson": 3,
+      "title": "Tuples",
+      "type": "read",
+      "concept": "A tuple is like a list but IMMUTABLE — once created, you cannot change it. Tuples use parentheses instead of square brackets.\n\nUse tuples when data should not change — like coordinates, RGB colors, or function return values. They're slightly faster than lists.\n\nTuple unpacking lets you assign multiple variables at once from a tuple.",
+      "codeExample": "point = (10, 20)\nprint(point[0])    # 10\nprint(point[1])    # 20\n\n# Tuple unpacking\nx, y = point\nprint(x)           # 10\nprint(y)           # 20\n\n# A tuple with one item needs a trailing comma\nsingle = (42,)\nprint(type(single))  # <class 'tuple'>",
+      "codeLanguage": "python",
+      "question": "Read about tuples. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-3b",
+      "track": "python",
+      "level": 2,
+      "lesson": 3,
+      "title": "Tuples — Fill in the Blank",
+      "type": "fill_blank",
+      "concept": "Tuples use parentheses and are immutable. Tuple unpacking assigns values to multiple variables at once.",
+      "codeExample": "rgb = (255, 128, 0)\nred, green, blue = _____\nprint(red)   # 255",
+      "codeLanguage": "python",
+      "question": "What variable name do you unpack from to get red=255, green=128, blue=0?",
+      "blanks": ["rgb"],
+      "hint": "Tuple unpacking: red, green, blue = rgb — assigns each element to the corresponding variable.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-4",
+      "track": "python",
+      "level": 2,
+      "lesson": 4,
+      "title": "Dictionaries",
+      "type": "read",
+      "concept": "A dictionary stores key-value pairs. Keys are unique identifiers; values are the associated data. Dictionaries are created with curly braces using key: value syntax.\n\nDictionaries are perfect for representing structured data — like a user profile, config settings, or a lookup table.\n\nAccess values with dict[key] or the safer dict.get(key) which returns None instead of raising an error if the key doesn't exist.",
+      "codeExample": "person = {\n    \"name\": \"Alice\",\n    \"age\": 30,\n    \"city\": \"Seattle\"\n}\n\nprint(person[\"name\"])          # Alice\nprint(person.get(\"age\"))       # 30\nprint(person.get(\"email\"))     # None (no error)\n\nperson[\"email\"] = \"alice@example.com\"  # Add a key\nprint(len(person))             # 4",
+      "codeLanguage": "python",
+      "question": "Read about dictionaries. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-4b",
+      "track": "python",
+      "level": 2,
+      "lesson": 4,
+      "title": "Dictionaries — Fill in the Blank",
+      "type": "fill_blank",
+      "concept": "Access dictionary values using the key in square brackets: dict[\"key\"].",
+      "codeExample": "car = {\"make\": \"Toyota\", \"model\": \"Camry\", \"year\": 2022}\nprint(car[_____])  # Toyota",
+      "codeLanguage": "python",
+      "question": "What key string accesses the make of the car?",
+      "blanks": ["\"make\""],
+      "hint": "The key is the string \"make\" in double quotes: car[\"make\"]",
+      "xp": 10
+    },
+    {
+      "id": "python-2-5",
+      "track": "python",
+      "level": 2,
+      "lesson": 5,
+      "title": "Dictionary Methods",
+      "type": "fill_blank",
+      "concept": "Key dictionary methods:\n• .keys()   — returns all keys\n• .values() — returns all values\n• .items()  — returns key-value pairs as tuples (great for looping)\n• .update({...}) — merge another dict in\n• del dict[key] — delete a key",
+      "codeExample": "scores = {\"Alice\": 95, \"Bob\": 87, \"Carol\": 91}\n\nfor name, score in scores.items():\n    print(f\"{name}: {score}\")\n\n# Alice: 95\n# Bob: 87\n# Carol: 91",
+      "codeLanguage": "python",
+      "question": "Which dictionary method returns key-value pairs for iterating in a for loop?",
+      "blanks": ["items"],
+      "hint": "It returns tuples of (key, value) pairs. Use it like: for k, v in d.items():",
+      "xp": 15
+    },
+    {
+      "id": "python-2-5b",
+      "track": "python",
+      "level": 2,
+      "lesson": 5,
+      "title": "Dictionary Methods — Write Code",
+      "type": "write_code",
+      "concept": "Practice creating and iterating over a dictionary.",
+      "question": "Create a dictionary called 'inventory' with three items:\n  'apples': 10\n  'bananas': 5\n  'oranges': 8\n\nThen print each item and quantity on its own line in this format:\napples: 10\nbananas: 5\noranges: 8",
+      "starterCode": "# Create inventory dictionary and print each item\n\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Prints all inventory items",
+          "expectedOutput": "apples: 10\nbananas: 5\noranges: 8"
+        }
+      ],
+      "hint": "Use a for loop with .items(): for item, qty in inventory.items(): print(f\"{item}: {qty}\")",
+      "xp": 20
+    },
+    {
+      "id": "python-2-6",
+      "track": "python",
+      "level": 2,
+      "lesson": 6,
+      "title": "Functions — Define and Call",
+      "type": "read",
+      "concept": "A function is a reusable block of code that performs a specific task. Define a function with the def keyword, a name, parentheses (for parameters), and a colon. The code inside must be indented.\n\nCall the function by writing its name followed by parentheses.\n\nFunctions let you:\n• Avoid repeating code (DRY — Don't Repeat Yourself)\n• Break complex problems into smaller pieces\n• Make code easier to test and maintain",
+      "codeExample": "def greet(name):\n    message = f\"Hello, {name}!\"\n    print(message)\n\ngreet(\"Alice\")   # Hello, Alice!\ngreet(\"Bob\")     # Hello, Bob!\ngreet(\"Carol\")   # Hello, Carol!",
+      "codeLanguage": "python",
+      "question": "Read about functions. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-6b",
+      "track": "python",
+      "level": 2,
+      "lesson": 6,
+      "title": "Functions — Fill in the Blank",
+      "type": "fill_blank",
+      "concept": "Functions are defined with the def keyword followed by the function name and parentheses.",
+      "codeExample": "_____ say_hello():\n    print(\"Hello!\")\n\nsay_hello()",
+      "codeLanguage": "python",
+      "question": "What keyword starts a function definition in Python?",
+      "blanks": ["def"],
+      "hint": "It's a three-letter keyword: def (short for 'define').",
+      "xp": 10
+    },
+    {
+      "id": "python-2-7",
+      "track": "python",
+      "level": 2,
+      "lesson": 7,
+      "title": "Function Arguments",
+      "type": "fill_blank",
+      "concept": "Functions can take parameters (inputs). You can give parameters default values — if the caller doesn't provide a value, the default is used.\n\nPositional arguments are passed by position. Keyword arguments are passed by name, which makes calls more readable and lets you skip positional ordering.",
+      "codeExample": "def power(base, exponent=2):\n    return base ** exponent\n\nprint(power(3))      # 9  (uses default exponent=2)\nprint(power(3, 3))   # 27 (exponent=3)\nprint(power(exponent=4, base=2))  # 16 (keyword args)",
+      "codeLanguage": "python",
+      "question": "In the function power(base, exponent=2), what is the default value of exponent?",
+      "blanks": ["2"],
+      "hint": "Default values appear after the = sign in the parameter list.",
+      "xp": 15
+    },
+    {
+      "id": "python-2-7b",
+      "track": "python",
+      "level": 2,
+      "lesson": 7,
+      "title": "Function Arguments — Multiple Choice",
+      "type": "multiple_choice",
+      "concept": "When a function has default parameters, arguments with defaults must come AFTER arguments without defaults.",
+      "codeExample": "def introduce(name, greeting=\"Hello\"):\n    print(f\"{greeting}, I'm {name}!\")\n\nintroduce(\"Alice\")\nintroduce(\"Bob\", \"Hi\")",
+      "codeLanguage": "python",
+      "question": "What does introduce(\"Bob\", \"Hi\") print?",
+      "choices": [
+        { "label": "Hello, I'm Bob!", "correct": false },
+        { "label": "Hi, I'm Bob!", "correct": true },
+        { "label": "Hi, I'm Alice!", "correct": false },
+        { "label": "Bob, I'm Hi!", "correct": false }
+      ],
+      "hint": "The first argument is 'name' and the second is 'greeting'. \"Bob\" goes to name, \"Hi\" goes to greeting.",
+      "xp": 10
+    },
+    {
+      "id": "python-2-8",
+      "track": "python",
+      "level": 2,
+      "lesson": 8,
+      "title": "Return Values",
+      "type": "fill_blank",
+      "concept": "The return statement sends a value back from a function to its caller. Once Python hits return, the function stops.\n\nFunctions that don't have a return statement implicitly return None.\n\nYou can return multiple values at once — Python packs them into a tuple.",
+      "codeExample": "def add(a, b):\n    return a + b\n\nresult = add(10, 5)\nprint(result)   # 15\n\ndef min_max(numbers):\n    return min(numbers), max(numbers)\n\nlo, hi = min_max([3, 1, 7, 2])\nprint(lo, hi)   # 1 7",
+      "codeLanguage": "python",
+      "question": "What keyword sends a value back from a function to the caller?",
+      "blanks": ["return"],
+      "hint": "The keyword is 'return'. After it, write the value or expression to send back.",
+      "xp": 15
+    },
+    {
+      "id": "python-2-8b",
+      "track": "python",
+      "level": 2,
+      "lesson": 8,
+      "title": "Return Values — Write Code",
+      "type": "write_code",
+      "concept": "Write a function that calculates and returns a value.",
+      "question": "Write a function called 'circle_area' that takes a radius as a parameter and returns the area of the circle.\n\nUse the formula: area = 3.14159 * radius * radius\n\nThen print the area of a circle with radius 5 (rounded to 2 decimal places).\n\nExpected output:\n78.54",
+      "starterCode": "# Write the circle_area function\n# Then call it with radius=5 and print the result\n\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Circle area with radius 5",
+          "expectedOutput": "78.54"
+        }
+      ],
+      "hint": "def circle_area(radius): return 3.14159 * radius * radius\nThen: print(round(circle_area(5), 2))",
+      "xp": 20
+    },
+    {
+      "id": "python-2-9",
+      "track": "python",
+      "level": 2,
+      "lesson": 9,
+      "title": "Scope",
+      "type": "multiple_choice",
+      "concept": "Scope determines where a variable can be accessed. In Python:\n• Local scope — variables created inside a function, only accessible there\n• Global scope — variables created outside functions, accessible everywhere\n\nIf you want to modify a global variable inside a function, use the global keyword. Generally, avoid this pattern — prefer passing values as arguments and returning results.",
+      "codeExample": "x = 10  # global\n\ndef my_func():\n    x = 20  # local — different from global x\n    print(x)\n\nmy_func()   # 20\nprint(x)    # 10 — global x unchanged",
+      "codeLanguage": "python",
+      "question": "After calling my_func(), what does the final print(x) output?",
+      "choices": [
+        { "label": "20", "correct": false },
+        { "label": "10", "correct": true },
+        { "label": "None", "correct": false },
+        { "label": "Error", "correct": false }
+      ],
+      "hint": "The x inside my_func() is a LOCAL variable — it's a different x. The global x is still 10.",
+      "xp": 15
+    },
+    {
+      "id": "python-2-9b",
+      "track": "python",
+      "level": 2,
+      "lesson": 9,
+      "title": "Scope — Fix the Bug",
+      "type": "fix_bug",
+      "concept": "This function is supposed to double a number and return it, but there's a bug — it's modifying the wrong variable.",
+      "codeExample": "def double(n):\n    result = n * 2\n    return n  # Bug: should return result, not n\n\nprint(double(5))  # Expected: 10, Got: 5",
+      "codeLanguage": "python",
+      "question": "Fix the return statement so the function returns the doubled value.",
+      "blanks": ["result"],
+      "testCases": [
+        {
+          "description": "double(5) returns 10",
+          "expectedOutput": "10"
+        }
+      ],
+      "hint": "The function calculates result = n * 2 but then returns n instead of result.",
+      "xp": 20
+    },
+    {
+      "id": "python-2-10",
+      "track": "python",
+      "level": 2,
+      "lesson": 10,
+      "title": "Level 2 Mini Project — Contact Book",
+      "type": "mini_project",
+      "concept": "You've learned lists, tuples, dictionaries, and functions. Time to put it all together.\n\nBuild a simple command-line contact book that stores names and phone numbers in a dictionary.",
+      "question": "Build a contact book program that:\n\n1. Creates an empty dictionary called 'contacts'\n2. Defines a function add_contact(contacts, name, phone) that adds the contact\n3. Defines a function find_contact(contacts, name) that returns the phone number or 'Not found'\n4. Defines a function list_contacts(contacts) that prints all contacts sorted by name\n\nThen demonstrate all three functions:\n- Add: Alice (555-1234), Bob (555-5678), Carol (555-9999)\n- Find and print Alice's number\n- List all contacts\n\nExpected output:\n555-1234\nAlice: 555-1234\nBob: 555-5678\nCarol: 555-9999",
+      "starterCode": "# Contact Book\n# Implement the three functions and demonstrate them\n\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Full contact book output",
+          "expectedOutput": "555-1234\nAlice: 555-1234\nBob: 555-5678\nCarol: 555-9999"
+        }
+      ],
+      "hint": "Use a dictionary with names as keys and phone numbers as values. For list_contacts, sort the keys: for name in sorted(contacts):",
+      "xp": 50,
+      "isPro": false
+    }
+  ]
+}

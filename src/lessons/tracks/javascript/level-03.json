@@ -1,0 +1,173 @@
+{
+  "lessons": [
+    {
+      "id": "js-3-1",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 1,
+      "title": "Closures",
+      "type": "read",
+      "concept": "A closure is a function that remembers the variables from its outer scope even after that outer function has returned. This happens because inner functions maintain a reference to their enclosing scope.\n\nClosures are used for:\n• Data privacy / encapsulation (like private variables)\n• Function factories (functions that generate other functions)\n• Callbacks and event handlers",
+      "codeExample": "function makeCounter() {\n    let count = 0;  // private to this closure\n\n    return {\n        increment() { count++; },\n        decrement() { count--; },\n        value() { return count; }\n    };\n}\n\nconst counter = makeCounter();\ncounter.increment();\ncounter.increment();\ncounter.increment();\nconsole.log(counter.value());  // 3\n// count is not accessible directly from outside",
+      "codeLanguage": "javascript",
+      "question": "Read about closures. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-3-2",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 2,
+      "title": "Prototypes and Prototype Chain",
+      "type": "multiple_choice",
+      "concept": "Every JavaScript object has a prototype — an object it inherits properties from. When you access a property, JS looks up the prototype chain until it finds it or reaches null.\n\nclass syntax uses prototypes under the hood. Object.create() lets you set a prototype manually.",
+      "codeExample": "const animal = {\n    breathe() { return 'breathing'; }\n};\n\nconst dog = Object.create(animal);\ndog.bark = function() { return 'woof!'; };\n\nconsole.log(dog.bark());     // woof! (own property)\nconsole.log(dog.breathe());  // breathing (from prototype)\nconsole.log(Object.getPrototypeOf(dog) === animal);  // true",
+      "codeLanguage": "javascript",
+      "question": "If a property isn't found on an object, where does JavaScript look next?",
+      "choices": [
+        { "label": "The global scope", "correct": false },
+        { "label": "The prototype chain", "correct": true },
+        { "label": "The nearest enclosing function", "correct": false },
+        { "label": "It immediately throws an error", "correct": false }
+      ],
+      "hint": "JavaScript uses prototype-based inheritance. Missing properties are looked up in the prototype chain.",
+      "xp": 15
+    },
+    {
+      "id": "js-3-3",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 3,
+      "title": "Iterators and Generators",
+      "type": "fill_blank",
+      "concept": "An iterator is any object with a next() method that returns { value, done }. Arrays, strings, Maps, and Sets are iterable.\n\nGenerators (function*) are special functions that pause with yield and resume on the next next() call. They implement the iterator protocol automatically.",
+      "codeExample": "function* range(start, end) {\n    for (let i = start; i <= end; i++) {\n        yield i;\n    }\n}\n\nfor (const num of range(1, 5)) {\n    console.log(num);  // 1 2 3 4 5\n}\n\n// Manual iteration\nconst gen = range(1, 3);\nconsole.log(gen.next());  // { value: 1, done: false }\nconsole.log(gen.next());  // { value: 2, done: false }\nconsole.log(gen.next());  // { value: 3, done: false }\nconsole.log(gen.next());  // { value: undefined, done: true }",
+      "codeLanguage": "javascript",
+      "question": "What symbol after 'function' makes it a generator?",
+      "blanks": ["*"],
+      "hint": "Generator functions use function* (function followed by an asterisk).",
+      "xp": 20
+    },
+    {
+      "id": "js-3-4",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 4,
+      "title": "Map and Set",
+      "type": "multiple_choice",
+      "concept": "Map and Set are modern JS collections:\n\nMap — like an object but keys can be any type, maintains insertion order, has a .size property.\nSet — a collection of unique values. Adding a duplicate is silently ignored.",
+      "codeExample": "// Set\nconst unique = new Set([1, 2, 2, 3, 3, 3]);\nconsole.log([...unique]);  // [1, 2, 3]\nconsole.log(unique.size);  // 3\n\n// Map\nconst scores = new Map();\nscores.set('Alice', 95);\nscores.set('Bob', 87);\nconsole.log(scores.get('Alice'));  // 95\nconsole.log(scores.size);          // 2",
+      "codeLanguage": "javascript",
+      "question": "What is the size of new Set([1, 1, 2, 2, 3])?",
+      "choices": [
+        { "label": "5", "correct": false },
+        { "label": "3", "correct": true },
+        { "label": "2", "correct": false },
+        { "label": "1", "correct": false }
+      ],
+      "hint": "Sets only store unique values. [1, 1, 2, 2, 3] has 3 unique values: 1, 2, 3.",
+      "xp": 15
+    },
+    {
+      "id": "js-3-5",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 5,
+      "title": "WeakMap and Symbol",
+      "type": "read",
+      "concept": "Symbols are unique, immutable primitive values — useful as object keys that won't collide with any other key.\n\nWeakMap stores key-value pairs where keys are objects (not primitives) and are held weakly — if the key object is garbage collected, the entry is automatically removed. Perfect for private data without memory leaks.",
+      "codeExample": "// Symbol\nconst id = Symbol('id');\nconst user = { name: 'Alice', [id]: 123 };\nconsole.log(user.name);     // Alice\nconsole.log(user[id]);      // 123\n// Symbol keys don't appear in for...in or Object.keys()\n\n// WeakMap for private data\nconst privateData = new WeakMap();\nfunction Person(name) {\n    privateData.set(this, { name });\n}\nPerson.prototype.getName = function() {\n    return privateData.get(this).name;\n};",
+      "codeLanguage": "javascript",
+      "question": "Read about Symbols and WeakMap. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-3-6",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 6,
+      "title": "Proxy and Reflect",
+      "type": "multiple_choice",
+      "concept": "Proxy wraps an object and intercepts operations on it (get, set, delete, etc.) via trap functions. Reflect provides methods to perform the default operations.\n\nProxies enable validation, logging, reactive data systems (Vue 3 uses them), and more.",
+      "codeExample": "const validator = new Proxy({}, {\n    set(target, key, value) {\n        if (key === 'age' && typeof value !== 'number') {\n            throw new TypeError('Age must be a number');\n        }\n        target[key] = value;\n        return true;\n    }\n});\n\nvalidator.name = 'Alice';  // OK\nvalidator.age = 30;        // OK\n// validator.age = 'old';  // TypeError!",
+      "codeLanguage": "javascript",
+      "question": "What does a Proxy allow you to do?",
+      "choices": [
+        { "label": "Block all property access permanently", "correct": false },
+        { "label": "Intercept and customize object operations", "correct": true },
+        { "label": "Make objects immutable", "correct": false },
+        { "label": "Replace the prototype chain", "correct": false }
+      ],
+      "hint": "A Proxy intercepts operations (get, set, etc.) and lets you run custom logic for each.",
+      "xp": 20
+    },
+    {
+      "id": "js-3-7",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 7,
+      "title": "Functional Patterns",
+      "type": "write_code",
+      "concept": "Functional programming treats functions as first-class values and emphasizes immutability and pure functions (no side effects).",
+      "question": "Write a function called 'pipeline' that takes an initial value and an array of functions, then applies each function in sequence, passing the result of each to the next.\n\nExample:\nconst double = x => x * 2;\nconst addTen = x => x + 10;\nconst square = x => x * x;\n\nconsole.log(pipeline(3, [double, addTen, square]));\n// 3 → double → 6 → addTen → 16 → square → 256\n\nExpected output:\n256",
+      "starterCode": "// Implement the pipeline function\n// It applies each function in sequence to the value\n\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "pipeline(3, [double, addTen, square]) = 256",
+          "expectedOutput": "256"
+        }
+      ],
+      "hint": "Use .reduce(): const pipeline = (val, fns) => fns.reduce((acc, fn) => fn(acc), val);",
+      "xp": 30
+    },
+    {
+      "id": "js-3-8",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 8,
+      "title": "Regular Expressions",
+      "type": "fill_blank",
+      "concept": "Regular expressions (RegEx) are patterns for matching text. In JavaScript, regex literals are wrapped in /pattern/flags.\n\nCommon flags: g (global), i (case insensitive), m (multiline)\nCommon patterns: \\d (digit), \\w (word char), \\s (whitespace), . (any char), ^ (start), $ (end), + (one or more), * (zero or more), ? (optional)",
+      "codeExample": "const email = 'user@example.com';\nconst emailRegex = /^[\\w.-]+@[\\w.-]+\\.[a-z]{2,}$/i;\nconsole.log(emailRegex.test(email));  // true\n\nconst text = 'Hello World 123';\nconst digits = text.match(/\\d+/g);\nconsole.log(digits);  // ['123']\n\nconst cleaned = 'Hello   World'.replace(/\\s+/g, ' ');\nconsole.log(cleaned);  // Hello World",
+      "codeLanguage": "javascript",
+      "question": "What RegEx method tests if a pattern matches a string, returning true or false?",
+      "blanks": ["test"],
+      "hint": "regex.test(string) returns a boolean. regex.match() returns the matched content.",
+      "xp": 20
+    },
+    {
+      "id": "js-3-9",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 9,
+      "title": "TypeScript Basics",
+      "type": "read",
+      "concept": "TypeScript is a superset of JavaScript that adds static types. Types catch bugs at compile time, provide better autocomplete, and make code self-documenting.\n\nBasic types: string, number, boolean, null, undefined, any, unknown, never\nComposite types: arrays (string[]), objects ({name: string}), unions (string | number), tuples ([string, number])\n\nTypeScript compiles to plain JavaScript — no runtime overhead.",
+      "codeExample": "// Type annotations\nlet name: string = 'Alice';\nlet age: number = 30;\nlet active: boolean = true;\n\n// Function with types\nfunction greet(name: string, age: number): string {\n    return `Hello ${name}, age ${age}`;\n}\n\n// Interface\ninterface User {\n    id: number;\n    name: string;\n    email?: string;  // optional\n}\n\nconst user: User = { id: 1, name: 'Alice' };",
+      "codeLanguage": "typescript",
+      "question": "Read about TypeScript basics. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-3-10",
+      "track": "javascript",
+      "level": 3,
+      "lesson": 10,
+      "title": "Level 3 Capstone — Functional Array Utilities",
+      "type": "write_code",
+      "concept": "Apply everything you've learned about JavaScript to build functional utility functions.",
+      "question": "Implement three utility functions:\n\n1. groupBy(array, keyFn) — groups array items by the key returned by keyFn\n2. unique(array) — returns array with duplicates removed, preserving order  \n3. flatten(array) — flattens one level of nested arrays\n\nThen run these demonstrations:\nconst people = [{name:'Alice',dept:'Eng'},{name:'Bob',dept:'HR'},{name:'Carol',dept:'Eng'}];\nconsole.log(JSON.stringify(groupBy(people, p => p.dept)));\nconsole.log(JSON.stringify(unique([1,2,2,3,3,3])));\nconsole.log(JSON.stringify(flatten([[1,2],[3,4],[5]])));\n\nExpected output:\n{\"Eng\":[{\"name\":\"Alice\",\"dept\":\"Eng\"},{\"name\":\"Carol\",\"dept\":\"Eng\"}],\"HR\":[{\"name\":\"Bob\",\"dept\":\"HR\"}]}\n[1,2,3]\n[1,2,3,4,5]",
+      "starterCode": "// Implement groupBy, unique, and flatten\n\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "groupBy, unique, flatten output",
+          "expectedOutput": "{\"Eng\":[{\"name\":\"Alice\",\"dept\":\"Eng\"},{\"name\":\"Carol\",\"dept\":\"Eng\"}],\"HR\":[{\"name\":\"Bob\",\"dept\":\"HR\"}]}\n[1,2,3]\n[1,2,3,4,5]"
+        }
+      ],
+      "hint": "groupBy: use reduce with {}, add empty array if key missing. unique: use Set. flatten: use [].concat(...array) or array.flat().",
+      "xp": 50
+    }
+  ]
+}

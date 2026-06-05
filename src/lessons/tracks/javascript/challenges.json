@@ -1,0 +1,89 @@
+{
+  "challenges": [
+    {
+      "id": "js-challenge-fizzbuzz",
+      "track": "javascript",
+      "title": "FizzBuzz",
+      "difficulty": "beginner",
+      "concept": "FizzBuzz is the classic programming interview warm-up. Print numbers 1-20, replacing multiples of 3 with 'Fizz', multiples of 5 with 'Buzz', and multiples of both with 'FizzBuzz'.",
+      "question": "Print numbers 1 through 20. For each number:\n  - If divisible by both 3 and 5: print 'FizzBuzz'\n  - If divisible by 3 only: print 'Fizz'\n  - If divisible by 5 only: print 'Buzz'\n  - Otherwise: print the number\n\nExpected output (first 5 lines):\n1\n2\nFizz\n4\nBuzz",
+      "starterCode": "// FizzBuzz 1-20\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Correct FizzBuzz output",
+          "expectedOutput": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz"
+        }
+      ],
+      "xp": 75
+    },
+    {
+      "id": "js-challenge-palindrome",
+      "track": "javascript",
+      "title": "Palindrome Checker",
+      "difficulty": "beginner",
+      "concept": "A palindrome reads the same forwards and backwards. 'racecar', 'madam', and 'A man a plan a canal Panama' (ignoring case and spaces) are all palindromes.",
+      "question": "Write a function isPalindrome(str) that:\n1. Converts to lowercase\n2. Removes all non-alphanumeric characters\n3. Returns true if the result reads the same forwards and backwards\n\nThen test and print:\n  console.log(isPalindrome('racecar'))\n  console.log(isPalindrome('hello'))\n  console.log(isPalindrome('A man a plan a canal Panama'))\n\nExpected output:\ntrue\nfalse\ntrue",
+      "starterCode": "function isPalindrome(str) {\n  // Your implementation here\n}\n\nconsole.log(isPalindrome('racecar'));\nconsole.log(isPalindrome('hello'));\nconsole.log(isPalindrome('A man a plan a canal Panama'));\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Palindrome checks",
+          "expectedOutput": "true\nfalse\ntrue"
+        }
+      ],
+      "xp": 75
+    },
+    {
+      "id": "js-challenge-flatten",
+      "track": "javascript",
+      "title": "Deep Array Flattener",
+      "difficulty": "intermediate",
+      "concept": "Nested arrays are common in real APIs and data structures. A deep flatten converts [[1,[2]],[3,[4,[5]]]] into [1,2,3,4,5] regardless of nesting depth. This tests your knowledge of recursion.",
+      "question": "Write a function deepFlatten(arr) that recursively flattens a nested array to any depth.\n\nDo NOT use Array.flat() — implement it yourself.\n\nThen test and print:\n  console.log(JSON.stringify(deepFlatten([1, [2, 3], [4, [5, 6]]])))\n  console.log(JSON.stringify(deepFlatten([[1,[2,[3,[4,[5]]]]]])))  \n\nExpected output:\n[1,2,3,4,5,6]\n[1,2,3,4,5]",
+      "starterCode": "function deepFlatten(arr) {\n  // Recursively flatten — no Array.flat() allowed\n}\n\nconsole.log(JSON.stringify(deepFlatten([1, [2, 3], [4, [5, 6]]])));\nconsole.log(JSON.stringify(deepFlatten([[1,[2,[3,[4,[5]]]]]])));\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Deep flatten output",
+          "expectedOutput": "[1,2,3,4,5,6]\n[1,2,3,4,5]"
+        }
+      ],
+      "xp": 100
+    },
+    {
+      "id": "js-challenge-debounce",
+      "track": "javascript",
+      "title": "Debounce Function",
+      "difficulty": "intermediate",
+      "concept": "Debounce is one of the most practical utility functions in web development. It limits how often a function can fire by waiting until a burst of calls stops before executing. Used for search inputs, resize handlers, and API calls.",
+      "question": "Implement debounce(fn, delay) that returns a debounced version of fn.\nThe debounced function waits 'delay' ms after the last call before invoking fn.\n\nThen demonstrate it works by calling a debounced counter 3 times rapidly\nand showing it only fired once after the delay:\n\nconst counter = { count: 0 };\nconst inc = debounce(() => { counter.count++; }, 50);\ninc(); inc(); inc();\nsetTimeout(() => console.log(counter.count), 100);\n\nExpected output:\n1",
+      "starterCode": "function debounce(fn, delay) {\n  // Your implementation\n}\n\nconst counter = { count: 0 };\nconst inc = debounce(() => { counter.count++; }, 50);\ninc(); inc(); inc();\nsetTimeout(() => console.log(counter.count), 100);\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Debounced function fires only once",
+          "expectedOutput": "1"
+        }
+      ],
+      "xp": 125
+    },
+    {
+      "id": "js-challenge-emitter",
+      "track": "javascript",
+      "title": "Event Emitter",
+      "difficulty": "advanced",
+      "concept": "Event emitters are at the heart of Node.js and browser DOM events. Building one from scratch requires understanding callbacks, maps, and the observer pattern — a fundamental design pattern used everywhere from React to Vue to Express.",
+      "question": "Build an EventEmitter class with:\n  on(event, listener)     — subscribe to an event\n  off(event, listener)    — unsubscribe\n  emit(event, ...args)    — fire all listeners for an event\n  once(event, listener)   — subscribe but auto-remove after first fire\n\nThen run this demo:\nconst ee = new EventEmitter();\nconst log = (msg) => console.log(msg);\nee.on('data', log);\nee.once('connect', () => console.log('connected'));\nee.emit('connect');\nee.emit('connect');  // should NOT print again\nee.emit('data', 'hello');\nee.off('data', log);\nee.emit('data', 'world');  // should NOT print\n\nExpected output:\nconnected\nhello",
+      "starterCode": "class EventEmitter {\n  // Your implementation\n}\n\nconst ee = new EventEmitter();\nconst log = (msg) => console.log(msg);\nee.on('data', log);\nee.once('connect', () => console.log('connected'));\nee.emit('connect');\nee.emit('connect');\nee.emit('data', 'hello');\nee.off('data', log);\nee.emit('data', 'world');\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Event emitter output",
+          "expectedOutput": "connected\nhello"
+        }
+      ],
+      "xp": 175
+    }
+  ]
+}

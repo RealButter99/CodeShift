@@ -1,0 +1,171 @@
+{
+  "lessons": [
+    {
+      "id": "js-2-1",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 1,
+      "title": "Arrays",
+      "type": "read",
+      "concept": "Arrays store ordered collections of values. In JavaScript, arrays are dynamic — they can hold mixed types and grow/shrink at runtime.\n\nKey array methods:\n• push(item) — add to end\n• pop() — remove from end\n• unshift(item) — add to front\n• shift() — remove from front\n• indexOf(item) — find index\n• includes(item) — check if exists\n• slice(start, end) — copy portion\n• splice(i, count) — remove elements",
+      "codeExample": "const fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[0]);      // apple\nconsole.log(fruits.length);  // 3\n\nfruits.push(\"date\");\nconsole.log(fruits);  // ['apple', 'banana', 'cherry', 'date']\n\nconst removed = fruits.pop();\nconsole.log(removed);  // date",
+      "codeLanguage": "javascript",
+      "question": "Read about arrays. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-2-2",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 2,
+      "title": "Array Higher-Order Methods",
+      "type": "fill_blank",
+      "concept": "JavaScript arrays have powerful methods that take functions as arguments:\n• .map(fn) — transform each element, returns new array\n• .filter(fn) — keep elements where fn returns true\n• .reduce(fn, init) — collapse array to single value\n• .forEach(fn) — iterate without returning\n• .find(fn) — first matching element\n• .some(fn) — true if any match\n• .every(fn) — true if all match",
+      "codeExample": "const nums = [1, 2, 3, 4, 5];\n\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled);  // [2, 4, 6, 8, 10]\n\nconst evens = nums.filter(n => n % 2 === 0);\nconsole.log(evens);    // [2, 4]\n\nconst sum = nums.reduce((acc, n) => acc + n, 0);\nconsole.log(sum);      // 15",
+      "codeLanguage": "javascript",
+      "question": "Which array method transforms every element and returns a new array?",
+      "blanks": ["map"],
+      "hint": "Think 'map every element to a new value'. The method is .map(transformFn).",
+      "xp": 15
+    },
+    {
+      "id": "js-2-3",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 3,
+      "title": "Functions and Arrow Functions",
+      "type": "multiple_choice",
+      "concept": "JavaScript has two function syntaxes:\n\n1. Function declaration: function name(params) { body }\n2. Arrow function: const name = (params) => expression\n\nArrow functions are shorter and don't bind their own 'this'. They're preferred for callbacks and short functions. Single-parameter arrows can omit parentheses; single-expression bodies can omit braces and return.",
+      "codeExample": "// Function declaration\nfunction greet(name) {\n    return `Hello, ${name}!`;\n}\n\n// Arrow function (full)\nconst greet2 = (name) => {\n    return `Hello, ${name}!`;\n};\n\n// Arrow function (concise)\nconst greet3 = name => `Hello, ${name}!`;\n\nconsole.log(greet3(\"Alice\"));  // Hello, Alice!",
+      "codeLanguage": "javascript",
+      "question": "Which is a valid concise arrow function that squares a number?",
+      "choices": [
+        { "label": "const sq = (x) { return x*x; }", "correct": false },
+        { "label": "const sq = x => x * x;", "correct": true },
+        { "label": "function sq => x * x;", "correct": false },
+        { "label": "const sq = x: x * x;", "correct": false }
+      ],
+      "hint": "Concise arrow syntax: const fn = param => expression (no braces or return needed for single expression).",
+      "xp": 15
+    },
+    {
+      "id": "js-2-4",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 4,
+      "title": "Objects",
+      "type": "fill_blank",
+      "concept": "JavaScript objects are key-value pairs (like Python dicts). Keys are strings (or Symbols). Values can be any type, including other objects and functions.\n\nObject methods are functions stored as properties. Inside a method, 'this' refers to the object.\n\nDestructuring assignment extracts properties into variables cleanly.",
+      "codeExample": "const user = {\n    name: \"Alice\",\n    age: 30,\n    greet() {\n        console.log(`Hi, I'm ${this.name}`);\n    }\n};\n\nuser.greet();              // Hi, I'm Alice\nconsole.log(user[\"age\"]); // 30\n\n// Destructuring\nconst { name, age } = user;\nconsole.log(name, age);    // Alice 30",
+      "codeLanguage": "javascript",
+      "question": "Inside an object method, what keyword refers to the current object?",
+      "blanks": ["this"],
+      "hint": "Inside a method, 'this' refers to the object the method belongs to.",
+      "xp": 15
+    },
+    {
+      "id": "js-2-5",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 5,
+      "title": "Spread and Rest",
+      "type": "multiple_choice",
+      "concept": "The spread operator (...) expands arrays/objects. The rest parameter (...name) collects remaining arguments into an array.\n\nSpread uses:\n• Copying arrays/objects\n• Merging arrays/objects\n• Passing array elements as function arguments",
+      "codeExample": "// Spread to merge arrays\nconst a = [1, 2, 3];\nconst b = [4, 5, 6];\nconst combined = [...a, ...b];\nconsole.log(combined);  // [1,2,3,4,5,6]\n\n// Rest parameters\nfunction sum(...nums) {\n    return nums.reduce((acc, n) => acc + n, 0);\n}\nconsole.log(sum(1, 2, 3, 4));  // 10",
+      "codeLanguage": "javascript",
+      "question": "What does [...a, ...b] create?",
+      "choices": [
+        { "label": "A nested array [[1,2,3],[4,5,6]]", "correct": false },
+        { "label": "A merged array [1,2,3,4,5,6]", "correct": true },
+        { "label": "The sum of both arrays", "correct": false },
+        { "label": "A new object {a, b}", "correct": false }
+      ],
+      "hint": "The spread operator ... expands the array elements. Spreading both arrays inside [] merges them.",
+      "xp": 15
+    },
+    {
+      "id": "js-2-6",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 6,
+      "title": "Promises and async/await",
+      "type": "read",
+      "concept": "JavaScript is single-threaded but handles async work (network requests, file I/O, timers) via the event loop. A Promise represents a value that may not be available yet — it's either pending, fulfilled, or rejected.\n\nasync/await is syntactic sugar over Promises that makes async code read like synchronous code:\n• async before a function makes it return a Promise\n• await inside an async function pauses until the Promise resolves\n• Use try/catch to handle errors from awaited Promises",
+      "codeExample": "async function fetchUser(id) {\n    try {\n        const response = await fetch(`/api/users/${id}`);\n        const user = await response.json();\n        return user;\n    } catch (error) {\n        console.error('Failed to fetch:', error);\n    }\n}\n\n// In Node.js with a simulated async operation:\nasync function delay(ms) {\n    return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nasync function main() {\n    console.log('Start');\n    await delay(1000);\n    console.log('Done after 1s');\n}",
+      "codeLanguage": "javascript",
+      "question": "Read about async/await. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-2-7",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 7,
+      "title": "Error Handling",
+      "type": "fill_blank",
+      "concept": "JavaScript uses try/catch/finally (same concept as Python's try/except/finally).\n\nThrow custom errors with: throw new Error(\"message\")\n\nYou can also throw custom error types by extending the Error class.",
+      "codeExample": "function divide(a, b) {\n    if (b === 0) {\n        throw new Error('Division by zero is not allowed');\n    }\n    return a / b;\n}\n\ntry {\n    console.log(divide(10, 2));   // 5\n    console.log(divide(10, 0));   // throws!\n} catch (error) {\n    console.log(`Error: ${error.message}`);\n} finally {\n    console.log('Calculation attempt complete');\n}",
+      "codeLanguage": "javascript",
+      "question": "What keyword throws an error in JavaScript?",
+      "blanks": ["throw"],
+      "hint": "Use 'throw new Error(\"message\")' to raise an error. The catch block will receive it.",
+      "xp": 15
+    },
+    {
+      "id": "js-2-8",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 8,
+      "title": "Classes",
+      "type": "fill_blank",
+      "concept": "JavaScript classes (ES6+) provide a clean syntax for object-oriented programming. Under the hood they're syntactic sugar over prototypes.\n\nKey features:\n• constructor() — runs when creating an instance with new\n• Methods defined inside the class body (no function keyword)\n• extends for inheritance, super() to call parent constructor",
+      "codeExample": "class Animal {\n    constructor(name) {\n        this.name = name;\n    }\n    speak() {\n        return `${this.name} makes a sound.`;\n    }\n}\n\nclass Dog extends Animal {\n    speak() {\n        return `${this.name} barks!`;\n    }\n}\n\nconst dog = new Dog('Rex');\nconsole.log(dog.speak());  // Rex barks!",
+      "codeLanguage": "javascript",
+      "question": "What keyword creates a new instance of a class in JavaScript?",
+      "blanks": ["new"],
+      "hint": "You instantiate a class with: new ClassName(args). Example: new Dog('Rex')",
+      "xp": 15
+    },
+    {
+      "id": "js-2-9",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 9,
+      "title": "Modules (ESM)",
+      "type": "multiple_choice",
+      "concept": "ES Modules (ESM) let you split code across files. Export values with export, import them with import.\n\nNamed exports: export const fn = () => {}; — imported as: import { fn } from './file.js';\nDefault exports: export default fn; — imported as: import fn from './file.js';",
+      "codeExample": "// math.js\nexport function add(a, b) { return a + b; }\nexport function multiply(a, b) { return a * b; }\nexport const PI = 3.14159;\n\n// main.js\nimport { add, PI } from './math.js';\nconsole.log(add(2, 3));   // 5\nconsole.log(PI);          // 3.14159",
+      "codeLanguage": "javascript",
+      "question": "Which import syntax brings in named exports?",
+      "choices": [
+        { "label": "import math from './math.js'", "correct": false },
+        { "label": "import { add, PI } from './math.js'", "correct": true },
+        { "label": "require('./math.js')", "correct": false },
+        { "label": "import * './math.js'", "correct": false }
+      ],
+      "hint": "Named exports are imported with curly braces: import { name1, name2 } from './file.js'",
+      "xp": 15
+    },
+    {
+      "id": "js-2-10",
+      "track": "javascript",
+      "level": 2,
+      "lesson": 10,
+      "title": "Level 2 Mini Project — Todo List",
+      "type": "mini_project",
+      "concept": "You've mastered arrays, objects, arrow functions, classes, and async/await. Build a functional in-memory todo list manager.",
+      "question": "Build a TodoList class with:\n1. An items array (initialized empty in the constructor)\n2. add(text) method — adds { id: Date.now(), text, done: false }\n3. complete(id) method — sets done: true for matching id\n4. list() method — prints each item: '[x] text' if done, '[ ] text' if not\n5. count() method — returns { total, done, pending }\n\nThen demonstrate:\n- Create a TodoList\n- Add 'Buy groceries', 'Write code', 'Exercise'\n- Complete item with id of 'Buy groceries'\n- Call list()\n- Log the count result\n\nExpected output format:\n[x] Buy groceries\n[ ] Write code\n[ ] Exercise\n{ total: 3, done: 1, pending: 2 }",
+      "starterCode": "// TodoList implementation\n\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Todo list output",
+          "expectedOutput": "[x] Buy groceries\n[ ] Write code\n[ ] Exercise\n{ total: 3, done: 1, pending: 2 }"
+        }
+      ],
+      "hint": "In the add method, save the item so you can find it by text to complete it. Use .find() to locate by text.",
+      "xp": 50,
+      "isPro": false
+    }
+  ]
+}

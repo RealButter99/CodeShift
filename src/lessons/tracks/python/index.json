@@ -1,0 +1,8 @@
+{
+  "id": "python",
+  "name": "Python",
+  "description": "Learn Python from scratch — variables, loops, functions, data structures, OOP, and advanced patterns.",
+  "icon": "🐍",
+  "levels": 4,
+  "levelFiles": ["level-01.json", "level-02.json", "level-03.json", "level-04.json"]
+}

@@ -1,0 +1,106 @@
+{
+  "challenges": [
+    {
+      "id": "py-challenge-tip",
+      "track": "python",
+      "title": "Tip Calculator",
+      "difficulty": "beginner",
+      "concept": "You're building a tip calculator for a restaurant app. Given a bill amount and a tip percentage, calculate the tip amount and the total bill. Round both to 2 decimal places.",
+      "question": "Write a program that defines two variables:\n  bill = 85.50\n  tip_percent = 18\n\nCalculate and print:\n  Tip: $15.39\n  Total: $100.89\n\nUse round(value, 2) for rounding.",
+      "starterCode": "bill = 85.50\ntip_percent = 18\n\n# Calculate tip amount and total\n# Print in the format shown\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Correct tip and total",
+          "expectedOutput": "Tip: $15.39\nTotal: $100.89"
+        }
+      ],
+      "xp": 75
+    },
+    {
+      "id": "py-challenge-temp",
+      "track": "python",
+      "title": "Temperature Converter",
+      "difficulty": "beginner",
+      "concept": "Temperature conversion is a classic programming exercise. The formulas:\n  Celsius to Fahrenheit: F = (C × 9/5) + 32\n  Fahrenheit to Celsius: C = (F − 32) × 5/9\n  Celsius to Kelvin:     K = C + 273.15",
+      "question": "Write three functions:\n  celsius_to_fahrenheit(c) → float\n  fahrenheit_to_celsius(f) → float\n  celsius_to_kelvin(c) → float\n\nThen print these results (rounded to 2 decimal places):\n  celsius_to_fahrenheit(100)\n  fahrenheit_to_celsius(72)\n  celsius_to_kelvin(25)\n\nExpected output:\n212.0\n22.22\n298.15",
+      "starterCode": "# Define three conversion functions\n# Then call them and print the results\n\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "All three conversions",
+          "expectedOutput": "212.0\n22.22\n298.15"
+        }
+      ],
+      "xp": 75
+    },
+    {
+      "id": "py-challenge-password",
+      "track": "python",
+      "title": "Password Generator",
+      "difficulty": "intermediate",
+      "concept": "A strong password mixes uppercase letters, lowercase letters, digits, and symbols. Python's 'random' and 'string' modules make this straightforward.\n\nUseful tools:\n  string.ascii_lowercase  — 'abcdefghijklmnopqrstuvwxyz'\n  string.ascii_uppercase  — 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n  string.digits           — '0123456789'\n  string.punctuation      — '!\"#$%&\\'...\n  random.choice(sequence) — pick one random element\n  random.shuffle(list)    — shuffle in place",
+      "question": "Write a function generate_password(length=12) that:\n1. Ensures at least 1 uppercase, 1 lowercase, 1 digit, 1 symbol\n2. Fills the rest with random characters from all categories combined\n3. Shuffles the result so the guaranteed chars aren't always first\n4. Returns the password as a string\n\nThen generate and print a password of length 16.\n\nYour output will be random but must be exactly 16 characters.\nThe test checks length only:\n16",
+      "starterCode": "import random\nimport string\n\ndef generate_password(length=12):\n    # Your implementation here\n    pass\n\npassword = generate_password(16)\nprint(len(password))\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Password is 16 characters long",
+          "expectedOutput": "16"
+        }
+      ],
+      "xp": 100
+    },
+    {
+      "id": "py-challenge-grades",
+      "track": "python",
+      "title": "Grade Calculator",
+      "difficulty": "intermediate",
+      "concept": "Grade calculators are used in every school management system. This one computes an average and converts it to a letter grade using standard thresholds:\n  A: 90-100  B: 80-89  C: 70-79  D: 60-69  F: below 60",
+      "question": "Write a function letter_grade(scores) that:\n1. Takes a list of numeric scores\n2. Calculates the average\n3. Returns the letter grade string\n\nThen calculate and print grades for three students:\n  Alice: [92, 88, 95, 91, 89]\n  Bob:   [72, 68, 75, 70, 65]\n  Carol: [55, 60, 58, 62, 50]\n\nExpected output:\nAlice: A\nBob: C\nCarol: F",
+      "starterCode": "def letter_grade(scores):\n    # Calculate average and return letter grade\n    pass\n\n# Test with three students\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Correct grades for all three students",
+          "expectedOutput": "Alice: A\nBob: C\nCarol: F"
+        }
+      ],
+      "xp": 100
+    },
+    {
+      "id": "py-challenge-wordfreq",
+      "track": "python",
+      "title": "Word Frequency Analyzer",
+      "difficulty": "intermediate",
+      "concept": "Text analysis is a core skill in data science, NLP, and backend development. This challenge builds a word frequency counter that cleans input and ranks words by occurrence.",
+      "question": "Write a function top_words(text, n) that:\n1. Converts text to lowercase\n2. Removes punctuation (replace any non-alphanumeric non-space char with '')\n3. Splits into words\n4. Counts frequency of each word\n5. Returns the top n words as a list of (word, count) tuples, sorted by count descending\n\nThen call it with:\n  text = 'To be or not to be that is the question to be asked'\n  print the top 3 results, one per line: 'word: count'\n\nExpected output:\nto: 3\nbe: 3\nor: 1",
+      "starterCode": "import re\n\ndef top_words(text, n):\n    # Clean, count, and return top n words\n    pass\n\ntext = 'To be or not to be that is the question to be asked'\nresults = top_words(text, 3)\nfor word, count in results:\n    print(f'{word}: {count}')\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Top 3 words by frequency",
+          "expectedOutput": "to: 3\nbe: 3\nor: 1"
+        }
+      ],
+      "xp": 100
+    },
+    {
+      "id": "py-challenge-caesar",
+      "track": "python",
+      "title": "Caesar Cipher",
+      "difficulty": "advanced",
+      "concept": "The Caesar cipher is one of the oldest encryption techniques — Julius Caesar used it to protect military messages. Each letter is shifted by a fixed number of positions in the alphabet. Non-letter characters are left unchanged.\n\nExample with shift=3:\n  A→D  B→E  Z→C  (wraps around)\n  'Hello!' → 'Khoor!'",
+      "question": "Write two functions:\n  encode(text, shift) → encodes text with the Caesar cipher\n  decode(text, shift) → decodes (shift in reverse)\n\nBoth should:\n- Preserve uppercase/lowercase\n- Leave non-letter characters unchanged\n- Wrap around (Z+1 = A)\n\nThen run these and print the results:\n  print(encode('Hello, World!', 13))\n  print(decode('Uryyb, Jbeyq!', 13))\n\nExpected output:\nUryyb, Jbeyq!\nHello, World!",
+      "starterCode": "def encode(text, shift):\n    # Shift each letter by 'shift' positions\n    pass\n\ndef decode(text, shift):\n    # Reverse the shift\n    pass\n\nprint(encode('Hello, World!', 13))\nprint(decode('Uryyb, Jbeyq!', 13))\n",
+      "codeLanguage": "python",
+      "testCases": [
+        {
+          "description": "Encode and decode with shift 13",
+          "expectedOutput": "Uryyb, Jbeyq!\nHello, World!"
+        }
+      ],
+      "xp": 150
+    }
+  ]
+}

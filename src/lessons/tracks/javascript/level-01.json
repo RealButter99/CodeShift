@@ -1,0 +1,256 @@
+{
+  "lessons": [
+    {
+      "id": "js-1-1",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 1,
+      "title": "console.log and Hello World",
+      "type": "read",
+      "concept": "JavaScript runs in browsers and in Node.js (a server-side runtime). In Node.js, you use console.log() to print output to the terminal — similar to Python's print().\n\nconsole.log() can print strings, numbers, variables, or multiple values separated by commas.\n\nStatements in JavaScript end with a semicolon (;) — although modern JS can often infer them, it's a good habit to include them.",
+      "codeExample": "console.log(\"Hello, World!\");\nconsole.log('Single quotes work too');\nconsole.log(42);\nconsole.log(\"Name:\", \"Alice\", \"Age:\", 25);",
+      "codeLanguage": "javascript",
+      "question": "Read the code. Notice the semicolons at the end of each statement. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-1b",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 1,
+      "title": "console.log — Fill in the Blank",
+      "type": "fill_blank",
+      "concept": "console.log() is the primary way to output values in Node.js JavaScript.",
+      "codeExample": "_____.log(\"Hello, World!\");",
+      "codeLanguage": "javascript",
+      "question": "What object do you call .log() on to print output in JavaScript?",
+      "blanks": ["console"],
+      "hint": "It's a built-in object: console.log(). Think 'console output'.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-2",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 2,
+      "title": "Variables: var, let, const",
+      "type": "read",
+      "concept": "JavaScript has three ways to declare variables:\n\n• var — old-style, function-scoped. Avoid in modern JS.\n• let — block-scoped, can be reassigned. Use when value changes.\n• const — block-scoped, CANNOT be reassigned. Use by default.\n\nBlock scope means a variable declared inside {} (like an if block or loop) only exists inside that block.\n\nRule of thumb: use const for everything; switch to let only when you need to reassign.",
+      "codeExample": "const PI = 3.14159;        // value never changes\nlet score = 0;             // will be updated\nlet name = \"Alice\";\n\nscore = score + 10;        // OK, let can be reassigned\n// PI = 3;                 // ERROR: const can't be reassigned\n\nconsole.log(name, score);  // Alice 10",
+      "codeLanguage": "javascript",
+      "question": "Read about var/let/const. Press Enter to continue.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-2b",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 2,
+      "title": "Variables — Multiple Choice",
+      "type": "multiple_choice",
+      "concept": "Choose the right variable declaration keyword based on whether the value will change.",
+      "codeExample": "// Which keyword should be used here?\n_____ MAX_USERS = 100;  // This value never changes",
+      "codeLanguage": "javascript",
+      "question": "Which keyword should you use for a variable whose value will never change?",
+      "choices": [
+        { "label": "var", "correct": false },
+        { "label": "let", "correct": false },
+        { "label": "const", "correct": true },
+        { "label": "static", "correct": false }
+      ],
+      "hint": "Use const for values that never change — it prevents accidental reassignment.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-3",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 3,
+      "title": "Strings and Template Literals",
+      "type": "fill_blank",
+      "concept": "JavaScript strings can use single quotes, double quotes, or backticks. Backtick strings are called template literals — they support multi-line text and embedded expressions with ${...}.\n\nTemplate literals are the modern, preferred way to build strings with dynamic content — much cleaner than concatenation with +.",
+      "codeExample": "const firstName = \"Alice\";\nconst age = 30;\n\n// Old way (concatenation)\nconsole.log(\"Hello, \" + firstName + \"! You are \" + age);\n\n// Modern way (template literal)\nconsole.log(`Hello, ${firstName}! You are ${age} years old.`);\nconsole.log(`Next year: ${age + 1}`);",
+      "codeLanguage": "javascript",
+      "question": "In template literals, variables and expressions are embedded inside _____{ }",
+      "blanks": ["$"],
+      "hint": "Template literals use ${expression} syntax inside backtick strings.",
+      "xp": 15
+    },
+    {
+      "id": "js-1-4",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 4,
+      "title": "Numbers and Operators",
+      "type": "fill_blank",
+      "concept": "JavaScript has one number type for both integers and decimals (unlike Python's int/float split). This can cause surprising behavior with floating-point math.\n\nOperators: + - * / % ** (same as Python). The ++ and -- operators increment/decrement by 1.\n\nMath object provides advanced operations: Math.round(), Math.floor(), Math.ceil(), Math.abs(), Math.max(), Math.min(), Math.sqrt().",
+      "codeExample": "let x = 10;\nlet y = 3;\n\nconsole.log(x + y);     // 13\nconsole.log(x % y);     // 1\nconsole.log(x ** y);    // 1000\n\nx++;                    // x is now 11\nconsole.log(x);         // 11\n\nconsole.log(Math.round(3.7));  // 4\nconsole.log(Math.max(5, 2, 9, 1));  // 9",
+      "codeLanguage": "javascript",
+      "question": "What JavaScript object provides math functions like round() and floor()?",
+      "blanks": ["Math"],
+      "hint": "It's a built-in global object with a capital M: Math.round(), Math.floor(), etc.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-4b",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 4,
+      "title": "Numbers — Multiple Choice",
+      "type": "multiple_choice",
+      "concept": "JavaScript's ++ operator increments a variable by 1.",
+      "codeExample": "let count = 5;\ncount++;\nconsole.log(count);",
+      "codeLanguage": "javascript",
+      "question": "What does count++ do?",
+      "choices": [
+        { "label": "Doubles count to 10", "correct": false },
+        { "label": "Adds 1, making count 6", "correct": true },
+        { "label": "Returns count then resets to 0", "correct": false },
+        { "label": "Raises a TypeError", "correct": false }
+      ],
+      "hint": "++ is the increment operator. It adds 1 to the variable in place.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-5",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 5,
+      "title": "Booleans and Comparisons",
+      "type": "multiple_choice",
+      "concept": "Booleans are true or false (lowercase in JavaScript). JavaScript has two equality operators:\n\n• == (loose equality) — converts types before comparing. Avoid.\n• === (strict equality) — compares value AND type. Always use this.\n\nExample: 5 == \"5\" is true (loose), but 5 === \"5\" is false (strict).\n\nLogical operators: && (AND), || (OR), ! (NOT).",
+      "codeExample": "console.log(5 === 5);     // true\nconsole.log(5 === \"5\");   // false (different types)\nconsole.log(5 == \"5\");    // true (type coercion — avoid!)\n\nconsole.log(true && false);  // false\nconsole.log(true || false);  // true\nconsole.log(!true);          // false",
+      "codeLanguage": "javascript",
+      "question": "Which equality operator should you use in modern JavaScript?",
+      "choices": [
+        { "label": "== (loose equality)", "correct": false },
+        { "label": "=== (strict equality)", "correct": true },
+        { "label": "= (assignment)", "correct": false },
+        { "label": "!= (not equal)", "correct": false }
+      ],
+      "hint": "Always use === to avoid type coercion surprises. 5 == '5' is true, 5 === '5' is false.",
+      "xp": 15
+    },
+    {
+      "id": "js-1-6",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 6,
+      "title": "If / Else / Else If",
+      "type": "fill_blank",
+      "concept": "JavaScript if/else works like Python's but uses curly braces {} for code blocks instead of indentation.\n\nThe ternary operator (condition ? valueIfTrue : valueIfFalse) is a concise one-line if/else for simple assignments.",
+      "codeExample": "const temp = 72;\n\nif (temp > 80) {\n    console.log(\"Hot!\");\n} else if (temp > 60) {\n    console.log(\"Nice.\");\n} else {\n    console.log(\"Cold!\");\n}\n\n// Ternary operator\nconst status = temp > 60 ? \"warm\" : \"cold\";\nconsole.log(status);  // warm",
+      "codeLanguage": "javascript",
+      "question": "Fill in the ternary syntax. If score >= 60, result = \"pass\", otherwise result = \"fail\":\n\nconst result = score >= 60 _____ \"pass\" : \"fail\";",
+      "blanks": ["?"],
+      "hint": "Ternary: condition ? valueIfTrue : valueIfFalse. The ? comes between the condition and the true value.",
+      "xp": 15
+    },
+    {
+      "id": "js-1-7",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 7,
+      "title": "Switch Statements",
+      "type": "fill_blank",
+      "concept": "A switch statement is cleaner than many if/else if chains when checking a single value against multiple options. Each case ends with break to prevent fall-through. The default case runs if no other case matches.",
+      "codeExample": "const day = \"Monday\";\n\nswitch (day) {\n    case \"Monday\":\n        console.log(\"Start of the work week\");\n        break;\n    case \"Friday\":\n        console.log(\"Almost the weekend!\");\n        break;\n    case \"Saturday\":\n    case \"Sunday\":\n        console.log(\"Weekend!\");\n        break;\n    default:\n        console.log(\"Midweek\");\n}",
+      "codeLanguage": "javascript",
+      "question": "What keyword prevents fall-through in a switch statement?",
+      "blanks": ["break"],
+      "hint": "Without break, execution 'falls through' to the next case. Always add break at the end of each case.",
+      "xp": 15
+    },
+    {
+      "id": "js-1-7b",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 7,
+      "title": "Switch — Multiple Choice",
+      "type": "multiple_choice",
+      "concept": "The default case in a switch runs when no other case matches — like the else in an if/else chain.",
+      "codeExample": "const color = \"purple\";\nswitch (color) {\n    case \"red\": console.log(\"Stop\"); break;\n    case \"green\": console.log(\"Go\"); break;\n    default: console.log(\"Unknown\");\n}",
+      "codeLanguage": "javascript",
+      "question": "What does this code print?",
+      "choices": [
+        { "label": "Stop", "correct": false },
+        { "label": "Go", "correct": false },
+        { "label": "Unknown", "correct": true },
+        { "label": "purple", "correct": false }
+      ],
+      "hint": "\"purple\" doesn't match \"red\" or \"green\", so the default case runs.",
+      "xp": 10
+    },
+    {
+      "id": "js-1-8",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 8,
+      "title": "While and Do-While",
+      "type": "fill_blank",
+      "concept": "JavaScript has two while loop variants:\n\n• while — checks condition BEFORE each iteration. May never run if condition is false initially.\n• do...while — checks condition AFTER each iteration. Always runs at least once.\n\nUse do...while when you need at least one execution, like prompting for user input until it's valid.",
+      "codeExample": "// while loop\nlet n = 1;\nwhile (n <= 3) {\n    console.log(n);\n    n++;\n}\n\n// do-while (always runs body first)\nlet attempts = 0;\ndo {\n    console.log(`Attempt ${attempts + 1}`);\n    attempts++;\n} while (attempts < 2);",
+      "codeLanguage": "javascript",
+      "question": "In a do...while loop, when is the condition checked?",
+      "blanks": ["after"],
+      "hint": "do...while checks the condition AFTER the loop body runs. So it always executes at least once.",
+      "xp": 15
+    },
+    {
+      "id": "js-1-9",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 9,
+      "title": "For Loops",
+      "type": "fill_blank",
+      "concept": "JavaScript for loops have three parts:\n1. Initialization — run once before the loop: let i = 0\n2. Condition — checked before each iteration: i < 5\n3. Update — runs after each iteration: i++\n\nThe for...of loop (ES6+) is cleaner for iterating arrays. The for...in loop iterates object keys.",
+      "codeExample": "// Classic for loop\nfor (let i = 0; i < 3; i++) {\n    console.log(`i is ${i}`);\n}\n\n// for...of (iterating array values)\nconst colors = [\"red\", \"green\", \"blue\"];\nfor (const color of colors) {\n    console.log(color);\n}",
+      "codeLanguage": "javascript",
+      "question": "Complete the for loop that counts from 0 to 4:\n\nfor (let i = 0; i < 5; _____) {",
+      "blanks": ["i++"],
+      "hint": "The third part of a for loop updates the counter after each iteration. i++ increments by 1.",
+      "xp": 15
+    },
+    {
+      "id": "js-1-9b",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 9,
+      "title": "For Loops — Write Code",
+      "type": "write_code",
+      "concept": "Write a for loop in JavaScript that prints numbers 1 through 5.",
+      "question": "Write a JavaScript program that prints the numbers 1 through 5, one per line.\n\nExpected output:\n1\n2\n3\n4\n5",
+      "starterCode": "// Print numbers 1 through 5\n// Hint: use a for loop with i starting at 1\n\n",
+      "codeLanguage": "javascript",
+      "testCases": [
+        {
+          "description": "Prints 1 through 5",
+          "expectedOutput": "1\n2\n3\n4\n5"
+        }
+      ],
+      "hint": "for (let i = 1; i <= 5; i++) { console.log(i); }",
+      "xp": 20
+    },
+    {
+      "id": "js-1-10",
+      "track": "javascript",
+      "level": 1,
+      "lesson": 10,
+      "title": "Level 1 Fix the Bug",
+      "type": "fix_bug",
+      "concept": "Review time. This function is supposed to calculate the sum of all numbers from 1 to n, but there's a bug.",
+      "codeExample": "function sumTo(n) {\n    let total = 0;\n    for (let i = 1; i <= n; i++) {\n        total = total + i;\n    }\n    return total;\n}\n\nconsole.log(sumTo(5));\n// Expected: 15, but something is wrong with the call",
+      "codeLanguage": "javascript",
+      "question": "The function logic is correct, but it's not producing output. What's wrong and what should the output be?\n\nHint: trace through the function with n=5: 1+2+3+4+5 = ?",
+      "blanks": ["15"],
+      "testCases": [
+        {
+          "description": "sumTo(5) equals 15",
+          "expectedOutput": "15"
+        }
+      ],
+      "hint": "1+2+3+4+5 = 15. The function is correct; the expected output should be 15.",
+      "xp": 25
+    }
+  ]
+}

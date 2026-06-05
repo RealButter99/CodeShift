@@ -1,0 +1,40 @@
+import chalk from 'chalk';
+
+export const c = {
+  brand: chalk.cyan,
+  brandBold: chalk.cyan.bold,
+  success: chalk.green,
+  successBold: chalk.green.bold,
+  error: chalk.red,
+  errorBold: chalk.red.bold,
+  warning: chalk.yellow,
+  warningBold: chalk.yellow.bold,
+  xp: chalk.hex('#FFD700'),
+  xpBold: chalk.hex('#FFD700').bold,
+  streak: chalk.hex('#FF6B35'),
+  streakBold: chalk.hex('#FF6B35').bold,
+  muted: chalk.gray,
+  mutedBold: chalk.gray.bold,
+  dim: chalk.dim,
+  bold: chalk.bold,
+  white: chalk.white,
+  whiteBold: chalk.white.bold,
+  pro: chalk.hex('#A78BFA'),
+  proBold: chalk.hex('#A78BFA').bold,
+  header: chalk.bgCyan.black.bold,
+  separator: chalk.gray('─'.repeat(72)),
+  doubleSeparator: chalk.gray('━'.repeat(72)),
+};
+
+export const symbols = {
+  check: chalk.green('✓'),
+  cross: chalk.red('✗'),
+  arrow: chalk.gray('›'),
+  bullet: chalk.gray('•'),
+  flame: '🔥',
+  star: '⭐',
+  trophy: '🏆',
+  lock: '🔒',
+  sparkles: '✨',
+  warning: chalk.yellow('⚠'),
+};
